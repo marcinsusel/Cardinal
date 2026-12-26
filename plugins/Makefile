@@ -315,6 +315,58 @@ FUNDAMENTAL_CUSTOM = $(DRWAV)
 PLUGIN_FILES += $(filter-out 21kHz/src/21kHz.cpp,$(wildcard 21kHz/src/*.cpp))
 
 # --------------------------------------------------------------
+# GreatLightHarvest
+
+PLUGIN_FILES += $(wildcard GreatLightHarvest/src/*.cpp)
+
+# --------------------------------------------------------------
+# CountModula
+
+PLUGIN_FILES += $(wildcard CountModula/src/*.cpp CountModula/src/components/*.cpp CountModula/src/modules/*.cpp)
+
+COUNTMODULA_CUSTOM = Arpeggiator BusRoute Comparator Fade GateDelay Mixer Mult Stack
+
+# --------------------------------------------------------------
+# squinkylabs-plug1
+
+PLUGIN_FILES += $(wildcard squinkylabs-plug1/src/*.cpp squinkylabs-plug1/src/third-party/*.cpp squinkylabs-plug1/src/seq/*.cpp squinkylabs-plug1/src/kbd/*.cpp squinkylabs-plug1/src/grammar/*.cpp)
+PLUGIN_FILES += $(wildcard squinkylabs-plug1/dsp/fft/*.cpp squinkylabs-plug1/dsp/filters/*.cpp squinkylabs-plug1/dsp/generators/*.cpp squinkylabs-plug1/dsp/samp/*.cpp squinkylabs-plug1/dsp/utils/*.cpp squinkylabs-plug1/dsp/third-party/falco/*.cpp squinkylabs-plug1/dsp/third-party/midifile/*.cpp squinkylabs-plug1/dsp/third-party/src/*.cpp)
+PLUGIN_FILES += $(wildcard squinkylabs-plug1/sqsrc/*/*.cpp squinkylabs-plug1/midi/*/*.cpp)
+PLUGIN_FILES += squinkylabs-plug1/dsp/third-party/kiss_fft130/kiss_fft.c squinkylabs-plug1/dsp/third-party/kiss_fft130/tools/kiss_fftr.c $(wildcard squinkylabs-plug1/dsp/third-party/flac/src/*.c)
+
+SQUINKY_FLAGS = \
+	-Isquinkylabs-plug1/dsp/generators \
+	-Isquinkylabs-plug1/dsp/utils \
+	-Isquinkylabs-plug1/dsp/filters \
+	-Isquinkylabs-plug1/dsp/third-party/falco \
+	-Isquinkylabs-plug1/dsp/third-party/kiss_fft130 \
+	-Isquinkylabs-plug1/dsp/third-party/kiss_fft130/tools \
+	-Isquinkylabs-plug1/dsp/third-party/src \
+	-Isquinkylabs-plug1/dsp/third-party/midifile \
+	-Isquinkylabs-plug1/dsp/third-party/flac/include \
+	-Isquinkylabs-plug1/dsp \
+	-Isquinkylabs-plug1/dsp/samp \
+	-Isquinkylabs-plug1/dsp/third-party/pugixml \
+	-Isquinkylabs-plug1/sqsrc/thread \
+	-Isquinkylabs-plug1/dsp/fft \
+	-Isquinkylabs-plug1/composites \
+	-Isquinkylabs-plug1/sqsrc/noise \
+	-Isquinkylabs-plug1/sqsrc/util \
+	-Isquinkylabs-plug1/sqsrc/clock \
+	-Isquinkylabs-plug1/sqsrc/grammar \
+	-Isquinkylabs-plug1/sqsrc/delay \
+	-Isquinkylabs-plug1/midi/model \
+	-Isquinkylabs-plug1/midi/view \
+	-Isquinkylabs-plug1/midi/controller \
+	-Isquinkylabs-plug1/util \
+	-Isquinkylabs-plug1/src/third-party \
+	-Isquinkylabs-plug1/src/ctrl \
+	-Isquinkylabs-plug1/src/kbd \
+	-D__V1x -D_SEQ -D__PLUGIN -DNDEBUG \
+	-DFLAC__NO_DLL -DHAVE_FSEEKO -DHAVE_LROUND -DHAVE_STDINT_H \
+	-DpluginInstance=pluginInstance__squinkylabs_plug1
+
+# --------------------------------------------------------------
 # 8Mode
 
 PLUGIN_FILES += $(filter-out 8Mode/src/8mode.cpp,$(wildcard 8Mode/src/*.cpp))
@@ -2137,6 +2189,42 @@ $(BUILD_DIR)/21kHz/%.cpp.o: 21kHz/%.cpp
 	$(SILENT)$(CXX) $< $(BUILD_CXX_FLAGS) -c -o $@ \
 		$(foreach m,$(21KHZ_CUSTOM),$(call custom_module_names,$(m),21kHz)) \
 		-DpluginInstance=pluginInstance__21kHz
+
+$(BUILD_DIR)/GreatLightHarvest/%.cpp.o: GreatLightHarvest/%.cpp
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CXX) $< $(BUILD_CXX_FLAGS) -c -o $@ \
+		-DpluginInstance=pluginInstance__GreatLightHarvest
+
+$(BUILD_DIR)/CountModula/src/CountModula.cpp.o: CountModula/src/CountModula.cpp
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CXX) $< $(BUILD_CXX_FLAGS) -c -o $@ \
+		$(foreach m,$(COUNTMODULA_CUSTOM),$(call custom_module_names,$(m),CountModula)) \
+		-DpluginInstance=pluginInstance__CountModula \
+		-Dinit=init__CountModula
+
+$(BUILD_DIR)/CountModula/%.cpp.o: CountModula/%.cpp
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CXX) $< $(BUILD_CXX_FLAGS) -c -o $@ \
+		$(foreach m,$(COUNTMODULA_CUSTOM),$(call custom_module_names,$(m),CountModula)) \
+		-DpluginInstance=pluginInstance__CountModula
+
+$(BUILD_DIR)/squinkylabs-plug1/src/Squinky.cpp.o: squinkylabs-plug1/src/Squinky.cpp
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CXX) $< $(BUILD_CXX_FLAGS) $(SQUINKY_FLAGS) -Dinit=init__squinkylabs_plug1 -c -o $@
+
+$(BUILD_DIR)/squinkylabs-plug1/%.cpp.o: squinkylabs-plug1/%.cpp
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CXX) $< $(BUILD_CXX_FLAGS) $(SQUINKY_FLAGS) -c -o $@
+
+$(BUILD_DIR)/squinkylabs-plug1/%.c.o: squinkylabs-plug1/%.c
+	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"
+	@echo "Compiling $<"
+	$(SILENT)$(CC) $< $(BUILD_C_FLAGS) $(SQUINKY_FLAGS) -c -o $@
 
 $(BUILD_DIR)/8Mode/%.cpp.o: 8Mode/%.cpp
 	-@mkdir -p "$(shell dirname $(BUILD_DIR)/$<)"

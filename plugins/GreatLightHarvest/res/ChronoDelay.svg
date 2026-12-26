@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="60.96mm" height="128.5mm" viewBox="0 0 60.96 128.5">
+  <!-- Main dark matte panel -->
+  <rect x="0" y="0" width="60.96" height="128.5" fill="#1a1d24"/>
+  <rect x="0.4" y="0.4" width="60.16" height="127.7" fill="none" stroke="#2d333f" stroke-width="0.5"/>
+
+  <!-- Header bar -->
+  <rect x="0" y="0" width="60.96" height="12.5" fill="#13161c"/>
+  <line x1="0" y1="12.5" x2="60.96" y2="12.5" stroke="#3b82f6" stroke-width="0.6"/>
+  <text x="30.48" y="8.2" font-family="Helvetica, Arial, sans-serif" font-size="4.2" font-weight="bold" fill="#e2e8f0" text-anchor="middle" letter-spacing="0.5">CHRONODELAY</text>
+
+  <!-- Main knobs labels -->
+  <text x="20.0" y="17.0" font-family="Helvetica, Arial, sans-serif" font-size="2.6" font-weight="bold" fill="#94a3b8" text-anchor="middle">TIME</text>
+  <text x="46.0" y="17.0" font-family="Helvetica, Arial, sans-serif" font-size="2.6" font-weight="bold" fill="#94a3b8" text-anchor="middle">FEEDBACK</text>
+
+  <!-- Attenuverter & Mix labels -->
+  <text x="13.0" y="40.5" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#94a3b8" text-anchor="middle">TIME CV</text>
+  <text x="30.5" y="40.5" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#94a3b8" text-anchor="middle">FB CV</text>
+  <text x="48.0" y="40.5" font-family="Helvetica, Arial, sans-serif" font-size="2.2" font-weight="bold" fill="#94a3b8" text-anchor="middle">MIX</text>
+
+  <!-- Divider -->
+  <line x1="4" y1="54.5" x2="56.96" y2="54.5" stroke="#2d333f" stroke-width="0.35"/>
+
+  <!-- Mode controls labels -->
+  <text x="12.0" y="72.5" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#cbd5e1" text-anchor="middle">SYNC</text>
+  <text x="25.0" y="72.5" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#cbd5e1" text-anchor="middle">HOLD</text>
+  <text x="38.0" y="72.5" font-family="Helvetica, Arial, sans-serif" font-size="2.2" fill="#cbd5e1" text-anchor="middle">FADE</text>
+  <text x="51.5" y="57.8" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#94a3b8" text-anchor="middle">PP</text>
+  <text x="51.5" y="73.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#94a3b8" text-anchor="middle">1/2/PP</text>
+
+  <!-- Jack bay background -->
+  <rect x="2.5" y="76.0" width="55.96" height="45.5" rx="2.0" fill="#13161c" stroke="#2a303c" stroke-width="0.4"/>
+
+  <!-- Output highlight boxes -->
+  <rect x="25.0" y="92.8" width="11.0" height="12.5" rx="1.4" fill="#1e293b" stroke="#3b82f6" stroke-width="0.35"/>
+  <rect x="31.5" y="107.8" width="24.0" height="12.5" rx="1.4" fill="#1e293b" stroke="#3b82f6" stroke-width="0.35"/>
+
+  <!-- Row 1 labels (y=84) -->
+  <text x="11.0" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="2.0" fill="#94a3b8" text-anchor="middle">TIME</text>
+  <text x="24.0" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="2.0" fill="#94a3b8" text-anchor="middle">FB</text>
+  <text x="37.0" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="2.0" fill="#94a3b8" text-anchor="middle">MIX</text>
+  <text x="50.0" y="91.0" font-family="Helvetica, Arial, sans-serif" font-size="2.0" fill="#facc15" text-anchor="middle">CLK</text>
+
+  <!-- Row 2 labels (y=99) -->
+  <text x="11.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="2.0" fill="#f87171" text-anchor="middle">HOLD</text>
+  <text x="30.5" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="2.0" fill="#93c5fd" text-anchor="middle">SEND</text>
+  <text x="50.0" y="106.0" font-family="Helvetica, Arial, sans-serif" font-size="2.0" fill="#94a3b8" text-anchor="middle">RET</text>
+
+  <!-- Row 3 labels (y=114) -->
+  <text x="11.0" y="120.8" font-family="Helvetica, Arial, sans-serif" font-size="2.1" fill="#e2e8f0" text-anchor="middle">IN L</text>
+  <text x="24.0" y="120.8" font-family="Helvetica, Arial, sans-serif" font-size="2.1" fill="#e2e8f0" text-anchor="middle">IN R</text>
+  <text x="37.0" y="120.8" font-family="Helvetica, Arial, sans-serif" font-size="2.1" font-weight="bold" fill="#93c5fd" text-anchor="middle">OUT L</text>
+  <text x="50.0" y="120.8" font-family="Helvetica, Arial, sans-serif" font-size="2.1" font-weight="bold" fill="#93c5fd" text-anchor="middle">OUT R</text>
+
+  <!-- Footer brand -->
+  <text x="30.48" y="126.2" font-family="Helvetica, Arial, sans-serif" font-size="1.9" fill="#64748b" text-anchor="middle" letter-spacing="0.3">GREAT LIGHT HARVEST</text>
+</svg>

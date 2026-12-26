@@ -1,0 +1,28 @@
+{
+  "slug": "GreatLightHarvest",
+  "name": "GreatLightHarvest",
+  "version": "2.0.0",
+  "license": "GPL-3.0-or-later",
+  "brand": "GreatLightHarvest",
+  "author": "Marcin",
+  "authorEmail": "",
+  "authorUrl": "",
+  "pluginUrl": "",
+  "manualUrl": "",
+  "sourceUrl": "",
+  "donateUrl": "",
+  "changelogUrl": "",
+  "modules": [
+    {
+      "slug": "ChronoDelay",
+      "name": "ChronoDelay",
+      "description": "Stereo/Dual/Ping-Pong clock-synced delay with Send/Return feedback loop, Hold/Freeze, and Tape/Crossfade time smoothing",
+      "tags": [
+        "Delay",
+        "Effect",
+        "Dual",
+        "Clock Modulator"
+      ]
+    }
+  ]
+}

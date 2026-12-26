@@ -21,6 +21,15 @@
 // 21kHz
 #include "21kHz/src/21kHz.hpp"
 
+// GreatLightHarvest
+#include "GreatLightHarvest/src/plugin.hpp"
+
+// CountModula & squinkylabs-plug1 (initialized via renamed init() functions)
+extern "C" {
+void init__CountModula(Plugin* p);
+void init__squinkylabs_plug1(Plugin* p);
+}
+
 // 8Mode
 #include "8Mode/src/8mode.hpp"
 
@@ -958,6 +967,7 @@ Plugin* pluginInstance__Cardinal;
 Plugin* pluginInstance__Fundamental;
 // Plugin* pluginInstance__ZamAudio;
 Plugin* pluginInstance__21kHz;
+Plugin* pluginInstance__GreatLightHarvest;
 Plugin* pluginInstance__8Mode;
 extern Plugin* pluginInstance__AaronStatic;
 Plugin* pluginInstance__admiral;
@@ -1265,6 +1275,40 @@ static void initStatic__ZamAudio()
     }
 }
 */
+
+static void initStatic__GreatLightHarvest()
+{
+    Plugin* const p = new Plugin;
+    pluginInstance__GreatLightHarvest = p;
+
+    const StaticPluginLoader spl(p, "GreatLightHarvest");
+    if (spl.ok())
+    {
+        p->addModel(modelChronoDelay);
+    }
+}
+
+static void initStatic__CountModula()
+{
+    Plugin* const p = new Plugin;
+
+    const StaticPluginLoader spl(p, "CountModula");
+    if (spl.ok())
+    {
+        init__CountModula(p);
+    }
+}
+
+static void initStatic__squinkylabs_plug1()
+{
+    Plugin* const p = new Plugin;
+
+    const StaticPluginLoader spl(p, "squinkylabs-plug1");
+    if (spl.ok())
+    {
+        init__squinkylabs_plug1(p);
+    }
+}
 
 static void initStatic__21kHz()
 {
@@ -3799,6 +3843,9 @@ void initStaticPlugins()
     initStatic__WSTD_Drums();
     initStatic__ZetaCarinaeModules();
     initStatic__ZZC();
+    initStatic__GreatLightHarvest();
+    initStatic__CountModula();
+    initStatic__squinkylabs_plug1();
 
     INFO("Have %u modules from %u plugin collections",
          numPluginModules, static_cast<uint32_t>(plugins.size()));
